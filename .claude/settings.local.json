@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tail -30 /tmp/backend.log)",
+      "Bash(mvn package *)",
+      "Bash(java -jar /Users/smithas/KVTLP/backend/target/learning-platform-backend-1.0.0.jar)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/api/swagger-ui.html)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(npm run *)"
+    ]
+  }
+}

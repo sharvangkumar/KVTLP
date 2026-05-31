@@ -1,0 +1,44 @@
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Build
+target/
+classes/
+**/target/**
+build/
+dist/
+
+# Dependencies
+*.jar
+*.war
+*.ear
+
+# Database
+*.db
+*.h2.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+*.properties
+!application.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven
+dependency-reduced-pom.xml
+
+# Node (for frontend if applicable)
+node_modules/
+package-lock.json
+yarn.lock

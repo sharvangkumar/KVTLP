@@ -1,0 +1,244 @@
+Skeleton Generation
+
+Read docs/context.md,
+docs/architecture.md,
+docs/database-design.md.
+
+Create the backend project structure using Spring Boot 3 and Java 21.
+
+Generate:
+
+- packages
+- entities
+- DTOs
+- repositories
+- services
+- controllers
+
+Do not implement business logic yet.
+
+Follow SOLID principles.
+
+
+================================================
+Using the project context files,
+implement authentication module.
+
+Requirements:
+
+- User entity
+- Role enum
+- JWT authentication
+- Spring Security
+- Login API
+- Registration API
+- Password encryption using BCrypt
+
+Generate:
+- Entity
+- DTO
+- Service
+- Controller
+- Security Configuration
+- JWT Filter
+
+Include validation.
+
+================================================
+Act as backend-developer.
+Using the project context files,
+
+Implement Program Management module.
+
+Requirements:
+
+Admin can:
+
+- create program
+- update program
+- delete program
+- list programs
+
+Generate:
+
+- Program entity
+- DTOs
+- Service
+- Repository
+- Controller
+- Unit Tests
+
+Follow existing architecture.
+
+================================================
+
+Implement Enrollment module.
+
+Student can:
+
+- enroll in program
+- view enrolled programs
+
+Create:
+
+- entity
+- repository
+- service
+- controller
+- tests
+
+Prevent duplicate enrollment.
+
+================================================
+
+Implement Session Management module.
+
+Teacher can:
+
+- create session
+- update session
+- delete session
+- add meeting link
+- upload recording URL
+
+Generate all layers and tests.
+
+================================================
+Read docs/context.md.
+
+Create React application structure.
+
+Generate:
+
+- routing
+- authentication pages
+- dashboard layout
+- role based navigation
+- api layer using axios
+- React Query setup
+- Material UI theme
+
+Do not generate business pages yet.
+
+================================================
+Act as frontend-developer.
+
+Implement Program List page.
+
+Requirements:
+
+- display programs
+- search
+- pagination
+- enroll button
+
+Use:
+- Material UI
+- React Query
+- Axios
+
+================================================
+
+Act as backend-developer.
+
+Implement Attendance module.
+
+Follow:
+docs/context.md
+docs/database-design.md
+
+Generate:
+entity
+dto
+repository
+service
+controller
+unit tests
+
+Do not modify unrelated files.
+
+================================================
+
+Act as code-reviewer.
+
+Review Attendance module.
+
+Identify:
+- bugs
+- security issues
+- design issues
+- test gaps
+
+Provide fixes.
+
+================================================
+Act as unit-test-engineer.
+
+Generate missing unit tests for AttendanceService.
+
+Target 90% coverage.
+
+Mock all dependencies.
+================================================
+
+Act as security-reviewer.
+
+Review authentication module.
+
+Check:
+JWT handling
+authorization
+password encryption
+input validation
+
+Provide findings by severity.
+================================================
+
+Generate API contract
+
+Act as api-designer.
+
+Design REST APIs for Session Management.
+
+Requirements:
+- create session
+- update session
+- delete session
+- assign teacher
+- add meeting link
+- upload recording URL
+
+Generate:
+- endpoint definitions
+- request DTOs
+- response DTOs
+- validation rules
+- HTTP status codes
+- OpenAPI annotations
+
+================================================
+
+Review existing APIs
+Act as api-designer.
+
+Review all controllers in the project.
+
+Check:
+- REST compliance
+- DTO usage
+- pagination
+- filtering
+- status codes
+- validation
+- OpenAPI documentation
+
+Provide recommendations and code examples.
+
+================================================
+Generate OpenAPI docs
+
+Act as api-designer.
+
+Add complete Swagger/OpenAPI annotations to all Program APIs.
+
+Do not change business logic.
