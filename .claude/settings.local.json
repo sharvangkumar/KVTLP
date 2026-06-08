@@ -7,7 +7,11 @@
       "Bash(echo \"PID: $!\")",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/api/swagger-ui.html)",
       "Bash(pkill -f \"vite\")",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Skill(update-config)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl *)",
+      "Bash(python -m json.tool)"
     ]
   }
 }
