@@ -46,22 +46,33 @@ public class ProgramServiceImpl implements ProgramService {
 
     @Override
     public ProgramDTO createProgram(ProgramDTO programDTO) {
-        // Business logic will be implemented later
-        return null;
+        Program program = new Program();
+        applyDtoToEntity(programDTO, program);
+        Program saved = programRepository.save(program);
+        return mapToDTO(saved);
     }
 
     @Override
     public void updateProgram(Long id, ProgramDTO programDTO) {
         Program program = programRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Program not found with id: " + id));
-        // Business logic will be implemented later
+        applyDtoToEntity(programDTO, program);
+        programRepository.save(program);
     }
 
     @Override
     public void deleteProgram(Long id) {
         Program program = programRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Program not found with id: " + id));
-        // Business logic will be implemented later
+        programRepository.delete(program);
+    }
+
+    private void applyDtoToEntity(ProgramDTO programDTO, Program program) {
+        program.setTitle(programDTO.getTitle());
+        program.setDescription(programDTO.getDescription());
+        program.setTeacherId(programDTO.getTeacherId());
+        program.setStartDate(programDTO.getStartDate());
+        program.setEndDate(programDTO.getEndDate());
     }
 
     private ProgramDTO mapToDTO(Program program) {
