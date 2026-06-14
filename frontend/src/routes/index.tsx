@@ -10,6 +10,7 @@ import DashboardHomePage from '@pages/DashboardHomePage';
 import ProgramListPage from '@pages/ProgramListPage';
 import EnrollmentsPage from '@pages/EnrollmentsPage';
 import SessionsPage from '@pages/SessionsPage';
+import SessionCalendarPage from '@pages/SessionCalendarPage';
 import AttendancePage from '@pages/AttendancePage';
 import QuizzesPage from '@pages/QuizzesPage';
 import NotificationsPage from '@pages/NotificationsPage';
@@ -36,6 +37,7 @@ export const AppRoutes: React.FC = () => {
           <Route index element={<DashboardHomePage />} />
           <Route path="programs" element={<ProgramListPage />} />
           <Route path="sessions" element={<SessionsPage />} />
+          <Route path="sessions/calendar" element={<SessionCalendarPage />} />
           <Route path="attendance" element={<AttendancePage />} />
           <Route path="quizzes" element={<QuizzesPage />} />
           <Route path="notifications" element={<NotificationsPage />} />

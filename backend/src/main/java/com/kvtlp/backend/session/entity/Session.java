@@ -30,6 +30,13 @@ public class Session extends BaseEntity {
     @Column(nullable = false)
     private LocalDateTime endTime;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "meeting_provider", nullable = false)
+    private MeetingProvider meetingProvider;
+
+    @Column(name = "reminder_sent", nullable = false)
+    private boolean reminderSent = false;
+
 
     public Long getProgramId() {
         return programId;
@@ -85,6 +92,22 @@ public class Session extends BaseEntity {
 
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
+    }
+
+    public MeetingProvider getMeetingProvider() {
+        return meetingProvider;
+    }
+
+    public void setMeetingProvider(MeetingProvider meetingProvider) {
+        this.meetingProvider = meetingProvider;
+    }
+
+    public boolean isReminderSent() {
+        return reminderSent;
+    }
+
+    public void setReminderSent(boolean reminderSent) {
+        this.reminderSent = reminderSent;
     }
 
 }

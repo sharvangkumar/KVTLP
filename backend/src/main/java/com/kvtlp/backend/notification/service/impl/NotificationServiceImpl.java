@@ -47,22 +47,29 @@ public class NotificationServiceImpl implements NotificationService {
 
     @Override
     public NotificationDTO createNotification(NotificationDTO notificationDTO) {
-        // Business logic will be implemented later
-        return null;
+        Notification notification = new Notification();
+        notification.setUserId(notificationDTO.getUserId());
+        notification.setMessage(notificationDTO.getMessage());
+        String status = notificationDTO.getStatus();
+        notification.setStatus(status == null || status.isBlank() ? "UNREAD" : status);
+
+        Notification saved = notificationRepository.save(notification);
+        return mapToDTO(saved);
     }
 
     @Override
     public void markAsRead(Long id) {
         Notification notification = notificationRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Notification not found with id: " + id));
-        // Business logic will be implemented later
+        notification.setStatus("READ");
+        notificationRepository.save(notification);
     }
 
     @Override
     public void deleteNotification(Long id) {
         Notification notification = notificationRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Notification not found with id: " + id));
-        // Business logic will be implemented later
+        notificationRepository.delete(notification);
     }
 
     private NotificationDTO mapToDTO(Notification notification) {

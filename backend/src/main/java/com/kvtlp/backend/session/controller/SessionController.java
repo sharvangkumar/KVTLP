@@ -4,8 +4,10 @@ import com.kvtlp.backend.session.dto.SessionDTO;
 import com.kvtlp.backend.session.service.SessionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,20 +42,23 @@ public class SessionController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
     @Operation(summary = "Create session")
-    public ResponseEntity<SessionDTO> createSession(@RequestBody SessionDTO sessionDTO) {
+    public ResponseEntity<SessionDTO> createSession(@Valid @RequestBody SessionDTO sessionDTO) {
         SessionDTO created = sessionService.createSession(sessionDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
     @Operation(summary = "Update session")
-    public ResponseEntity<Void> updateSession(@PathVariable Long id, @RequestBody SessionDTO sessionDTO) {
+    public ResponseEntity<Void> updateSession(@PathVariable Long id, @Valid @RequestBody SessionDTO sessionDTO) {
         sessionService.updateSession(id, sessionDTO);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
     @Operation(summary = "Delete session")
     public ResponseEntity<Void> deleteSession(@PathVariable Long id) {
         sessionService.deleteSession(id);

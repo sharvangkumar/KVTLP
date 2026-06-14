@@ -1,18 +1,44 @@
 package com.kvtlp.backend.session.dto;
 
 
+import com.kvtlp.backend.session.entity.MeetingProvider;
+import org.hibernate.validator.constraints.URL;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.time.LocalDateTime;
 
 public class SessionDTO {
 
     private Long id;
+
+    @NotNull(message = "Program is required")
     private Long programId;
+
+    @NotBlank(message = "Title is required")
     private String title;
+
     private String description;
+
+    @NotBlank(message = "Meeting link is required")
+    @URL(protocol = "https", message = "Meeting link must be a valid https URL")
     private String meetingLink;
+
+    @URL(message = "Recording link must be a valid URL")
     private String recordingLink;
+
+    @NotNull(message = "Start time is required")
     private LocalDateTime startTime;
+
+    @NotNull(message = "End time is required")
     private LocalDateTime endTime;
+
+    @NotNull(message = "Meeting provider is required")
+    private MeetingProvider meetingProvider;
+
+    private boolean reminderSent;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -79,6 +105,22 @@ public class SessionDTO {
 
     public void setEndTime(LocalDateTime endTime) {
         this.endTime = endTime;
+    }
+
+    public MeetingProvider getMeetingProvider() {
+        return meetingProvider;
+    }
+
+    public void setMeetingProvider(MeetingProvider meetingProvider) {
+        this.meetingProvider = meetingProvider;
+    }
+
+    public boolean isReminderSent() {
+        return reminderSent;
+    }
+
+    public void setReminderSent(boolean reminderSent) {
+        this.reminderSent = reminderSent;
     }
 
     public LocalDateTime getCreatedAt() {

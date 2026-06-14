@@ -4,11 +4,14 @@ import com.kvtlp.backend.session.entity.Session;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
 public interface SessionRepository extends JpaRepository<Session, Long> {
 
     List<Session> findByProgramId(Long programId);
+
+    List<Session> findByStartTimeBetweenAndReminderSentFalse(LocalDateTime from, LocalDateTime to);
 
 }

@@ -63,6 +63,13 @@ export interface Enrollment {
   updatedAt?: string;
 }
 
+export enum MeetingProvider {
+  GOOGLE_MEET = 'GOOGLE_MEET',
+  ZOOM = 'ZOOM',
+  MICROSOFT_TEAMS = 'MICROSOFT_TEAMS',
+  OTHER = 'OTHER',
+}
+
 export interface Session {
   id: number;
   programId: number;
@@ -72,6 +79,8 @@ export interface Session {
   recordingLink: string;
   startTime: string;
   endTime: string;
+  meetingProvider: MeetingProvider;
+  reminderSent?: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
